@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>dang. — Nhiếp Ảnh Gia Nghệ Thuật & Kể Chuyện Bằng Ánh Sáng</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Google Fonts: Inter & Cormorant Garamond cho nét nghệ thuật tạp chí (Editorial) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'serif'],
+                    },
+                    colors: {
+                        ivory: '#FAF9F6',
+                        obsidian: '#0D0D0D',
+                        charcoal: '#1A1A1A',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Tùy chỉnh thanh cuộn tinh tế */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(128, 128, 128, 0.3);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(128, 128, 128, 0.5);
+        }
+
+        /* Hiệu ứng Masonry layout */
+        .masonry-grid {
+            column-count: 1;
+            column-gap: 1.5rem;
+        }
+        @media (min-width: 640px) {
+            .masonry-grid {
+                column-count: 2;
+            }
+        }
+        @media (min-width: 1024px) {
+            .masonry-grid {
+                column-count: 3;
+            }
+        }
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Hiệu ứng chuyển đổi ảnh mượt mà */
+        .gallery-card img {
+            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
+        }
+        .gallery-card:hover img {
+            transform: scale(1.03);
+        }
+    </style>
+</head>
+<body class="bg-ivory text-obsidian dark:bg-obsidian dark:text-ivory transition-colors duration-500 antialiased selection:bg-obsidian selection:text-ivory dark:selection:bg-ivory dark:selection:text-obsidian">
+
+    <!-- ==================== 1. THANH ĐIỀU HƯỚNG CỐ ĐỊNH ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-ivory/85 dark:bg-obsidian/85 backdrop-blur-md border-b border-black/5 dark:border-white/5">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8 h-20 flex items-center justify-between">
+            
+            <!-- Logo 'dang.' tái tạo vector chuẩn xác theo nét chữ viết tay đính kèm -->
+            <a href="#" class="group flex items-center focus:outline-none" aria-label="Trang chủ dang.">
+                <svg class="h-10 sm:h-11 w-auto text-obsidian dark:text-ivory transition-transform duration-300 group-hover:scale-105" viewBox="0 0 260 115" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Nét chữ viết tay liền mạch 'dang' -->
+                    <path d="M88 18 C79 38, 70 62, 66 78 C64 85, 67 89, 73 87 C80 84, 87 74, 94 64 M73 62 C66 54, 53 54, 43 63 C33 72, 31 85, 40 90 C49 95, 62 86, 68 74 M94 64 C92 73, 91 83, 96 87 C101 91, 111 85, 118 74 M118 74 C122 65, 116 56, 106 58 C97 60, 91 72, 94 82 C97 90, 108 89, 117 77 L123 64 C121 74, 120 84, 125 87 C130 90, 137 82, 141 72 C145 62, 151 57, 157 59 C163 61, 163 70, 160 79 C158 86, 162 90, 169 87 C176 84, 183 74, 188 64 M210 64 C205 56, 193 56, 185 65 C177 74, 178 86, 187 89 C195 92, 205 83, 211 71 L214 61 C209 79, 204 98, 194 107 C185 115, 171 114, 167 106 C163 98, 172 90, 186 92 C201 94, 218 103, 229 101 C237 99, 241 91, 237 85 C234 81, 228 83, 229 88" 
+                          stroke="currentColor" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Dấu chấm tròn đặc trưng ở cuối chữ dang. -->
+                    <circle cx="242" cy="69" r="6.8" fill="currentColor"/>
+                </svg>
+            </a>
+
+            <!-- Menu Desktop -->
+            <nav class="hidden md:flex items-center space-x-10 text-sm tracking-wide font-normal">
+                <a href="#gallery" class="hover:opacity-60 transition-opacity py-2">Tác phẩm</a>
+                <a href="#about" class="hover:opacity-60 transition-opacity py-2">Giới thiệu</a>
+                <a href="#services" class="hover:opacity-60 transition-opacity py-2">Dịch vụ</a>
+                <a href="#contact" class="hover:opacity-60 transition-opacity py-2">Liên hệ</a>
+            </nav>
+
+            <!-- Công cụ bên phải: Chuyển đổi Sáng/Tối & Nút Menu Mobile -->
+            <div class="flex items-center space-x-3">
+                <button id="theme-toggle" type="button" aria-label="Chuyển đổi giao diện Sáng/Tối" class="p-2.5 rounded-full border border-black/10 dark:border-white/15 hover:bg-black/5 dark:hover:bg-white/10 transition-all">
+                    <!-- Icon Mặt trời (Hiện khi ở Dark Mode) -->
+                    <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+                    <!-- Icon Mặt trăng (Hiện khi ở Light Mode) -->
+                    <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+                </button>
+
+                <a href="#contact" class="hidden sm:inline-flex items-center px-5 py-2.5 rounded-full text-xs uppercase tracking-widest font-medium bg-obsidian text-ivory dark:bg-ivory dark:text-obsidian hover:opacity-85 transition-opacity">
+                    Đặt lịch
+                </a>
+
+                <!-- Nút mở menu trên thiết bị di động -->
+                <button id="mobile-menu-btn" type="button" aria-label="Mở menu" class="md:hidden p-2.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile thả xuống -->
+        <div id="mobile-menu" class="hidden md:hidden bg-ivory dark:bg-obsidian border-b border-black/10 dark:border-white/10 px-6 py-6 space-y-4">
+            <a href="#gallery" class="mobile-link block text-lg font-light py-1">Tác phẩm</a>
+            <a href="#about" class="mobile-link block text-lg font-light py-1">Giới thiệu</a>
+            <a href="#services" class="mobile-link block text-lg font-light py-1">Dịch vụ</a>
+            <a href="#contact" class="mobile-link block text-lg font-light py-1">Liên hệ</a>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section class="relative pt-32 pb-20 md:pt-44 md:pb-32 px-6 sm:px-8 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+            
+            <!-- Nội dung Slogan & Thông số -->
+            <div class="lg:col-span-6 space-y-8">
+                <div class="inline-flex items-center space-x-3 text-xs uppercase tracking-[0.25em] text-neutral-500 dark:text-neutral-400">
+                    <span class="w-8 h-[1px] bg-current"></span>
+                    <span>Hà Nội, Việt Nam — Est. 2019</span>
+                </div>
+
+                <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-normal leading-[1.08] tracking-tight">
+                    Ghi lại những <span class="italic font-normal">khoảnh khắc</span> tĩnh lặng giữa dòng chảy thời gian.
+                </h1>
+
+                <p class="text-base sm:text-lg text-neutral-600 dark:text-neutral-400 font-light max-w-xl leading-relaxed">
+                    Tôi là Đăng — nhiếp ảnh gia theo đuổi chủ nghĩa tối giản và nghệ thuật kể chuyện qua ánh sáng tự nhiên, lưu giữ cảm xúc nguyên bản trong từng khung hình.
+                </p>
+
+                <!-- Thông số thiết bị tinh tế -->
+                <div class="pt-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-mono text-neutral-500 dark:text-neutral-400 border-t border-black/10 dark:border-white/10">
+                    <span class="flex items-center gap-1.5"><i data-lucide="aperture" class="w-3.5 h-3.5"></i> 35mm / 50mm f/1.4</span>
+                    <span>•</span>
+                    <span>LEICA Q2 & SONY A7R V</span>
+                    <span>•</span>
+                    <span>NATURAL LIGHT</span>
+                </div>
+
+                <!-- Nút hành động -->
+                <div class="pt-4 flex flex-wrap items-center gap-4">
+                    <a href="#gallery" class="inline-flex items-center gap-3 px-7 py-4 rounded-full bg-obsidian text-ivory dark:bg-ivory dark:text-obsidian text-sm font-medium tracking-wide hover:translate-y-[-2px] transition-all duration-300 shadow-sm">
+                        <span>Khám phá bộ sưu tập</span>
+                        <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                    </a>
+                    <a href="#about" class="inline-flex items-center gap-2 px-6 py-4 rounded-full border border-black/15 dark:border-white/15 text-sm font-normal hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
+                        Câu chuyện của Đăng
+                    </a>
+                </div>
+            </div>
+
+            <!-- Khung ảnh Hero nghệ thuật -->
+            <div class="lg:col-span-6">
+                <div class="relative rounded-2xl overflow-hidden aspect-[4/5] bg-neutral-200 dark:bg-neutral-900 shadow-2xl">
+                    <img 
+                        src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=85" 
+                        alt="Tác phẩm chân dung ánh sáng tự nhiên của dang." 
+                        class="w-full h-full object-cover object-center grayscale hover:grayscale-0 transition-all duration-1000"
+                        onerror="this.src='https://placehold.co/800x1000/1a1a1a/faf9f6?text=dang.+photography'"
+                    >
+                    <!-- Nhãn chú thích nhỏ góc ảnh -->
+                    <div class="absolute bottom-4 left-4 right-4 sm:left-6 sm:right-6 flex items-center justify-between px-4 py-3 rounded-xl bg-ivory/85 dark:bg-obsidian/85 backdrop-blur-md text-xs">
+                        <span class="font-medium">01 / Tĩnh Lặng</span>
+                        <span class="font-mono text-neutral-500 dark:text-neutral-400">50mm • f/1.8 • 1/500s • ISO 100</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. THƯ VIỆN ẢNH (MASONRY PORTFOLIO GALLERY) ==================== -->
+    <section id="gallery" class="py-24 px-6 sm:px-8 max-w-7xl mx-auto border-t border-black/10 dark:border-white/10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-14">
+            <div>
+                <p class="text-xs uppercase tracking-[0.25em] text-neutral-500 dark:text-neutral-400 mb-3">Tuyển tập chọn lọc</p>
+                <h2 class="font-serif text-4xl sm:text-5xl font-normal">Tác Phẩm Nhiếp Ảnh</h2>
+            </div>
+
+            <!-- Bộ lọc danh mục -->
+            <div id="filter-buttons" class="flex flex-wrap gap-2">
+                <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-full text-xs uppercase tracking-wider font-medium bg-obsidian text-ivory dark:bg-ivory dark:text-obsidian transition-all">
+                    Tất cả
+                </button>
+                <button data-filter="portrait" class="filter-btn px-5 py-2.5 rounded-full text-xs uppercase tracking-wider font-medium border border-black/15 dark:border-white/15 hover:bg-black/5 dark:hover:bg-white/10 transition-all">
+                    Chân dung
+                </button>
+                <button data-filter="street" class="filter-btn px-5 py-2.5 rounded-full text-xs uppercase tracking-wider font-medium border border-black/15 dark:border-white/15 hover:bg-black/5 dark:hover:bg-white/10 transition-all">
+                    Đường phố
+                </button>
+                <button data-filter="architecture" class="filter-btn px-5 py-2.5 rounded-full text-xs uppercase tracking-wider font-medium border border-black/15 dark:border-white/15 hover:bg-black/5 dark:hover:bg-white/10 transition-all">
+                    Kiến trúc
+                </button>
+                <button data-filter="nature" class="filter-btn px-5 py-2.5 rounded-full text-xs uppercase tracking-wider font-medium border border-black/15 dark:border-white/15 hover:bg-black/5 dark:hover:bg-white/10 transition-all">
+                    Thiên nhiên
+                </button>
+            </div>
+        </div>
+
+        <!-- Lưới ảnh Masonry được render từ JavaScript -->
+        <div id="masonry-container" class="masonry-grid">
+            <!-- Các thẻ ảnh sẽ được chèn tự động tại đây -->
+        </div>
+    </section>
+
+    <!-- ==================== 4. GIỚI THIỆU (ABOUT) ==================== -->
+    <section id="about" class="py-24 px-6 sm:px-8 bg-neutral-100/70 dark:bg-charcoal/50 border-t border-black/10 dark:border-white/10">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            
+            <!-- Ảnh chân dung nhiếp ảnh gia -->
+            <div class="lg:col-span-5">
+                <div class="relative rounded-2xl overflow-hidden aspect-[3/4] bg-neutral-300 dark:bg-neutral-800">
+                    <img 
+                        src="https://images.unsplash.com/photo-1554048612-b6a482bc67e5?auto=format&fit=crop&w=1000&q=85" 
+                        alt="Nhiếp ảnh gia Đăng tác nghiệp tại Hà Nội" 
+                        class="w-full h-full object-cover"
+                        onerror="this.src='https://placehold.co/750x1000/262626/faf9f6?text=Photographer+Dang'"
+                    >
+                </div>
+            </div>
+
+            <!-- Triết lý nhiếp ảnh -->
+            <div class="lg:col-span-7 space-y-8">
+                <p class="text-xs uppercase tracking-[0.25em] text-neutral-500 dark:text-neutral-400">Về nhiếp ảnh gia</p>
+                <h2 class="font-serif text-4xl sm:text-5xl font-normal leading-tight">
+                    Ánh sáng không chỉ chiếu rọi vật thể, ánh sáng định hình cảm xúc.
+                </h2>
+                
+                <div class="space-y-5 text-neutral-600 dark:text-neutral-300 font-light leading-relaxed text-base sm:text-lg">
+                    <p>
+                        Xin chào, tôi là <strong class="font-medium text-obsidian dark:text-ivory">Đăng</strong> — người đứng sau thương hiệu <strong class="font-medium text-obsidian dark:text-ivory">dang.</strong> tại Hà Nội. Với hơn 6 năm cầm máy, tôi tin rằng một bức ảnh đẹp không nằm ở sự phô trương kỹ thuật, mà ở khả năng khơi gợi ký ức và sự đồng điệu nơi người xem.
+                    </p>
+                    <p>
+                        Lấy cảm hứng từ vẻ đẹp hoài niệm của những con phố Hà Nội lúc sớm mai và sự tinh giản của kiến trúc đương đại, mỗi dự án của tôi đều hướng tới sự chân thực, tự nhiên và bền vững với thời gian.
+                    </p>
+                </div>
+
+                <!-- Thống kê tối giản -->
+                <div class="grid grid-cols-3 gap-6 pt-6 border-t border-black/10 dark:border-white/10">
+                    <div>
+                        <div class="font-serif text-3xl sm:text-4xl font-semibold">06+</div>
+                        <div class="text-xs uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mt-1">Năm kinh nghiệm</div>
+                    </div>
+                    <div>
+                        <div class="font-serif text-3xl sm:text-4xl font-semibold">180+</div>
+                        <div class="text-xs uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mt-1">Dự án hoàn thành</div>
+                    </div>
+                    <div>
+                        <div class="font-serif text-3xl sm:text-4xl font-semibold">12</div>
+                        <div class="text-xs uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mt-1">Triển lãm & Ấn phẩm</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. BẢNG GÓI DỊCH VỤ CHỤP ẢNH ==================== -->
+    <section id="services" class="py-24 px-6 sm:px-8 max-w-7xl mx-auto border-t border-black/10 dark:border-white/10">
+        <div class="max-w-2xl mb-16">
+            <p class="text-xs uppercase tracking-[0.25em] text-neutral-500 dark:text-neutral-400 mb-3">Dịch vụ sáng tạo</p>
+            <h2 class="font-serif text-4xl sm:text-5xl font-normal mb-4">Gói Chụp & Hợp Tác</h2>
+            <p class="text-neutral-600 dark:text-neutral-400 font-light">
+                Mỗi buổi chụp đều được lên ý tưởng ánh sáng và bối cảnh riêng biệt để phản ánh đúng cá tính của bạn hoặc bản sắc thương hiệu.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Gói 1: Chân dung nghệ thuật -->
+            <div class="rounded-2xl p-8 border border-black/10 dark:border-white/10 bg-white/50 dark:bg-charcoal/30 flex flex-col justify-between hover:border-black/30 dark:hover:border-white/30 transition-all">
+                <div>
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="text-xs font-mono uppercase tracking-widest text-neutral-500">01 / Portrait</span>
+                        <i data-lucide="user" class="w-5 h-5 text-neutral-400"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl sm:text-3xl mb-2">Chân Dung Nghệ Thuật</h3>
+                    <p class="text-sm text-neutral-500 dark:text-neutral-400 font-light mb-6">
+                        Dành cho cá nhân, nghệ sĩ, lookbook thời trang tối giản hoặc chân dung doanh nhân.
+                    </p>
+                    <div class="text-2xl font-medium mb-6 pb-6 border-b border-black/10 dark:border-white/10">
+                        4.500.000₫ <span class="text-xs font-normal text-neutral-500">/ buổi (3 giờ)</span>
+                    </div>
+                    <ul class="space-y-3 text-sm font-light text-neutral-700 dark:text-neutral-300 mb-8">
+                        <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 shrink-0"></i> Tư vấn concept & ánh sáng</li>
+                        <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 shrink-0"></i> 25 ảnh chỉnh màu nghệ thuật (Fine-art)</li>
+                        <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 shrink-0"></i> Toàn bộ file gốc chất lượng cao</li>
+                        <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 shrink-0"></i> Bàn giao ảnh sau 3 ngày làm việc</li>
+                    </ul>
+                </div>
+                <button onclick="selectPackage('Chân Dung Nghệ Thuật')" class="w-full py-3.5 rounded-full border border-obsidian dark:border-ivory text-xs uppercase tracking-widest font-medium hover:bg-obsidian hover:text-ivory dark:hover:bg-ivory dark:hover:text-obsidian transition-colors">
+                    Chọn gói này
+                </button>
+            </div>
+
+            <!-- Gói 2: Sự kiện & Phóng sự (Nổi bật) -->
+            <div class="rounded-2xl p-8 bg-obsidian text-ivory dark:bg-ivory dark:text-obsidian flex flex-col justify-between shadow-xl relative">
+                <div>
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="text-xs font-mono uppercase tracking-widest opacity-70">02 / Documentary</span>
+                        <span class="px-3 py-1 rounded-full text-[10px] uppercase tracking-widest bg-ivory/15 dark:bg-obsidian/10">Phổ biến</span>
+                    </div>
+                    <h3 class="font-serif text-2xl sm:text-3xl mb-2">Sự Kiện & Phóng Sự</h3>
+                    <p class="text-sm opacity-75 font-light mb-6">
+                        Lưu giữ câu chuyện chân thực tại triển lãm, lễ cưới thân mật (Intimate Wedding) & sự kiện thương hiệu.
+                    </p>
+                    <div class="text-2xl font-medium mb-6 pb-6 border-b border-white/15 dark:border-black/15">
+                        8.000.000₫ <span class="text-xs font-normal opacity-70">/ nửa ngày (5 giờ)</span>
+                    </div>
+                    <ul class="space-y-3 text-sm font-light opacity-90 mb-8">
+                        <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 shrink-0"></i> Góc nhìn kể chuyện tự nhiên (Candid)</li>
+                        <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 shrink-0"></i> 80+ ảnh hậu kỳ đồng bộ tông màu</li>
+                        <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 shrink-0"></i> 15 ảnh giao nhanh trong 24 giờ</li>
+                        <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 shrink-0"></i> Thư viện lưu trữ trực tuyến riêng tư</li>
+                    </ul>
+                </div>
+                <button onclick="selectPackage('Sự Kiện & Phóng Sự')" class="w-full py-3.5 rounded-full bg-ivory text-obsidian dark:bg-obsidian dark:text-ivory text-xs uppercase tracking-widest font-medium hover:opacity-90 transition-opacity">
+                    Chọn gói này
+                </button>
+            </div>
+
+            <!-- Gói 3: Kiến trúc & Không gian -->
+            <div class="rounded-2xl p-8 border border-black/10 dark:border-white/10 bg-white/50 dark:bg-charcoal/30 flex flex-col justify-between hover:border-black/30 dark:hover:border-white/30 transition-all">
+                <div>
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="text-xs font-mono uppercase tracking-widest text-neutral-500">03 / Architecture</span>
+                        <i data-lucide="building-2" class="w-5 h-5 text-neutral-400"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl sm:text-3xl mb-2">Kiến Trúc & Không Gian</h3>
+                    <p class="text-sm text-neutral-500 dark:text-neutral-400 font-light mb-6">
+                        Dành cho studio kiến trúc, khách sạn boutique, không gian cà phê và nội thất tối giản.
+                    </p>
+                    <div class="text-2xl font-medium mb-6 pb-6 border-b border-black/10 dark:border-white/10">
+                        6.500.000₫ <span class="text-xs font-normal text-neutral-500">/ công trình</span>
+                    </div>
+                    <ul class="space-y-3 text-sm font-light text-neutral-700 dark:text-neutral-300 mb-8">
+                        <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 shrink-0"></i> Khảo sát hướng nắng & thời điểm vàng</li>
+                        <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 shrink-0"></i> 30 ảnh góc rộng & chi tiết vật liệu</li>
+                        <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 shrink-0"></i> Cân chỉnh phối cảnh chuẩn mực</li>
+                        <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 shrink-0"></i> Bản quyền sử dụng truyền thông thương mại</li>
+                    </ul>
+                </div>
+                <button onclick="selectPackage('Kiến Trúc & Không Gian')" class="w-full py-3.5 rounded-full border border-obsidian dark:border-ivory text-xs uppercase tracking-widest font-medium hover:bg-obsidian hover:text-ivory dark:hover:bg-ivory dark:hover:text-obsidian transition-colors">
+                    Chọn gói này
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. LIÊN HỆ ĐẶT LỊCH CHỤP ==================== -->
+    <section id="contact" class="py-24 px-6 sm:px-8 border-t border-black/10 dark:border-white/10 bg-neutral-100/70 dark:bg-charcoal/50">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+            
+            <!-- Thông tin liên hệ trực tiếp -->
+            <div class="lg:col-span-5 space-y-8">
+                <div>
+                    <p class="text-xs uppercase tracking-[0.25em] text-neutral-500 dark:text-neutral-400 mb-3">Kết nối</p>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-normal mb-4">Cùng Tạo Nên Câu Chuyện Mới</h2>
+                    <p class="text-neutral-600 dark:text-neutral-400 font-light leading-relaxed">
+                        Hãy chia sẻ ý tưởng, thời gian dự kiến hoặc bất kỳ câu hỏi nào. Tôi sẽ phản hồi trong vòng 24 giờ.
+                    </p>
+                </div>
+
+                <div class="space-y-4 text-sm">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-10 h-10 rounded-full border border-black/10 dark:border-white/15 flex items-center justify-center">
+                            <i data-lucide="map-pin" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs text-neutral-500">Studio & Làm việc</div>
+                            <div>Quận Hoàn Kiếm / Hoàng Mai, Hà Nội</div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-10 h-10 rounded-full border border-black/10 dark:border-white/15 flex items-center justify-center">
+                            <i data-lucide="mail" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs text-neutral-500">Email</div>
+                            <a href="mailto:hello@dangphoto.vn" class="hover:underline">hello@dangphoto.vn</a>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-10 h-10 rounded-full border border-black/10 dark:border-white/15 flex items-center justify-center">
+                            <i data-lucide="phone" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs text-neutral-500">Điện thoại / Zalo</div>
+                            <a href="tel:+84912345678" class="hover:underline">+84 912 345 678</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mạng xã hội -->
+                <div class="pt-4">
+                    <p class="text-xs uppercase tracking-widest text-neutral-500 mb-4">Theo dõi tác phẩm mới</p>
+                    <div class="flex items-center gap-3">
+                        <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram" class="p-3 rounded-full border border-black/15 dark:border-white/15 hover:bg-obsidian hover:text-ivory dark:hover:bg-ivory dark:hover:text-obsidian transition-colors">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                        </a>
+                        <a href="https://behance.net" target="_blank" rel="noopener" aria-label="Behance" class="px-4 py-2.5 rounded-full border border-black/15 dark:border-white/15 text-xs font-medium hover:bg-obsidian hover:text-ivory dark:hover:bg-ivory dark:hover:text-obsidian transition-colors">
+                            Behance
+                        </a>
+                        <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook" class="p-3 rounded-full border border-black/15 dark:border-white/15 hover:bg-obsidian hover:text-ivory dark:hover:bg-ivory dark:hover:text-obsidian transition-colors">
+                            <i data-lucide="facebook" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form đặt lịch chụp -->
+            <div class="lg:col-span-7">
+                <form id="booking-form" class="p-8 sm:p-10 rounded-2xl bg-ivory dark:bg-obsidian border border-black/10 dark:border-white/10 shadow-sm space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label for="client-name" class="block text-xs uppercase tracking-wider text-neutral-500 mb-2">Họ và tên *</label>
+                            <input type="text" id="client-name" required placeholder="Nguyễn Minh Anh" class="w-full px-4 py-3 rounded-xl bg-transparent border border-black/15 dark:border-white/15 focus:outline-none focus:border-obsidian dark:focus:border-ivory transition-colors text-sm">
+                        </div>
+                        <div>
+                            <label for="client-email" class="block text-xs uppercase tracking-wider text-neutral-500 mb-2">Email hoặc Số điện thoại *</label>
+                            <input type="text" id="client-email" required placeholder="minhanh@email.com" class="w-full px-4 py-3 rounded-xl bg-transparent border border-black/15 dark:border-white/15 focus:outline-none focus:border-obsidian dark:focus:border-ivory transition-colors text-sm">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label for="service-select" class="block text-xs uppercase tracking-wider text-neutral-500 mb-2">Gói dịch vụ quan tâm</label>
+                            <select id="service-select" class="w-full px-4 py-3 rounded-xl bg-ivory dark:bg-obsidian border border-black/15 dark:border-white/15 focus:outline-none focus:border-obsidian dark:focus:border-ivory transition-colors text-sm">
+                                <option value="Chân Dung Nghệ Thuật">Chân Dung Nghệ Thuật</option>
+                                <option value="Sự Kiện & Phóng Sự">Sự Kiện & Phóng Sự</option>
+                                <option value="Kiến Trúc & Không Gian">Kiến Trúc & Không Gian</option>
+                                <option value="Dự án thương mại tùy chỉnh">Dự án thương mại tùy chỉnh</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="shoot-date" class="block text-xs uppercase tracking-wider text-neutral-500 mb-2">Ngày dự kiến chụp</label>
+                            <input type="date" id="shoot-date" class="w-full px-4 py-3 rounded-xl bg-transparent border border-black/15 dark:border-white/15 focus:outline-none focus:border-obsidian dark:focus:border-ivory transition-colors text-sm">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="client-message" class="block text-xs uppercase tracking-wider text-neutral-500 mb-2">Ý tưởng & Mong muốn của bạn *</label>
+                        <textarea id="client-message" rows="4" required placeholder="Mô tả ngắn gọn về phong cách, địa điểm hoặc câu chuyện bạn muốn thực hiện..." class="w-full px-4 py-3 rounded-xl bg-transparent border border-black/15 dark:border-white/15 focus:outline-none focus:border-obsidian dark:focus:border-ivory transition-colors text-sm"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full sm:w-auto px-8 py-4 rounded-full bg-obsidian text-ivory dark:bg-ivory dark:text-obsidian text-xs uppercase tracking-widest font-medium hover:opacity-85 transition-opacity flex items-center justify-center gap-2">
+                        <span>Gửi yêu cầu đặt lịch</span>
+                        <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                    </button>
+
+                    <!-- Hộp thông báo xác nhận (Thay thế hoàn toàn alert) -->
+                    <div id="form-feedback" class="hidden p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-sm flex items-start gap-3">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 shrink-0 mt-0.5"></i>
+                        <div>
+                            <p class="font-medium">Đã gửi yêu cầu thành công!</p>
+                            <p id="feedback-detail" class="text-xs opacity-90 mt-1"></p>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CHÂN TRANG (FOOTER) ==================== -->
+    <footer class="py-12 px-6 sm:px-8 border-t border-black/10 dark:border-white/10">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+            <!-- Logo 'dang.' ở chân trang -->
+            <div class="flex items-center gap-4">
+                <svg class="h-9 w-auto text-obsidian dark:text-ivory" viewBox="0 0 260 115" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M88 18 C79 38, 70 62, 66 78 C64 85, 67 89, 73 87 C80 84, 87 74, 94 64 M73 62 C66 54, 53 54, 43 63 C33 72, 31 85, 40 90 C49 95, 62 86, 68 74 M94 64 C92 73, 91 83, 96 87 C101 91, 111 85, 118 74 M118 74 C122 65, 116 56, 106 58 C97 60, 91 72, 94 82 C97 90, 108 89, 117 77 L123 64 C121 74, 120 84, 125 87 C130 90, 137 82, 141 72 C145 62, 151 57, 157 59 C163 61, 163 70, 160 79 C158 86, 162 90, 169 87 C176 84, 183 74, 188 64 M210 64 C205 56, 193 56, 185 65 C177 74, 178 86, 187 89 C195 92, 205 83, 211 71 L214 61 C209 79, 204 98, 194 107 C185 115, 171 114, 167 106 C163 98, 172 90, 186 92 C201 94, 218 103, 229 101 C237 99, 241 91, 237 85 C234 81, 228 83, 229 88" 
+                          stroke="currentColor" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="242" cy="69" r="6.8" fill="currentColor"/>
+                </svg>
+                <span class="text-xs text-neutral-500">© 2026 dang. Photography. All rights reserved.</span>
+            </div>
+
+            <div class="text-xs text-neutral-500 flex items-center gap-6">
+                <a href="#" class="hover:text-obsidian dark:hover:text-ivory transition-colors">Lên đầu trang ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== LIGHTBOX MODAL XEM ẢNH PHÓNG TO & THÔNG SỐ EXIF ==================== -->
+    <div id="lightbox" class="fixed inset-0 z-50 hidden bg-obsidian/95 backdrop-blur-lg text-ivory flex items-center justify-center p-4 sm:p-8" role="dialog" aria-modal="true">
+        <!-- Nút đóng Lightbox -->
+        <button id="lightbox-close" aria-label="Đóng trình xem ảnh" class="absolute top-5 right-5 sm:top-8 sm:right-8 z-10 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors">
+            <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+
+        <!-- Nút chuyển ảnh Trước / Sau -->
+        <button id="lightbox-prev" aria-label="Ảnh trước" class="absolute left-3 sm:left-8 z-10 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors">
+            <i data-lucide="chevron-left" class="w-6 h-6"></i>
+        </button>
+        <button id="lightbox-next" aria-label="Ảnh tiếp theo" class="absolute right-3 sm:right-8 z-10 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors">
+            <i data-lucide="chevron-right" class="w-6 h-6"></i>
+        </button>
+
+        <!-- Nội dung Lightbox -->
+        <div class="max-w-5xl w-full flex flex-col items-center">
+            <div class="relative max-h-[72vh] w-auto overflow-hidden rounded-xl shadow-2xl">
+                <img id="lightbox-img" src="" alt="" class="max-h-[72vh] w-auto object-contain mx-auto">
+            </div>
+
+            <!-- Thanh thông tin tác phẩm & EXIF -->
+            <div class="w-full max-w-3xl mt-6 pt-4 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm">
+                <div>
+                    <h3 id="lightbox-title" class="font-serif text-2xl text-white"></h3>
+                    <p id="lightbox-location" class="text-xs text-neutral-400 mt-0.5"></p>
+                </div>
+
+                <!-- Thông số EXIF chi tiết -->
+                <div class="flex flex-wrap items-center gap-4 text-xs font-mono bg-white/5 px-4 py-2.5 rounded-xl border border-white/10">
+                    <span title="Tiêu cự"><i data-lucide="maximize-2" class="w-3.5 h-3.5 inline mr-1 text-neutral-400"></i><span id="exif-focal"></span></span>
+                    <span title="Khẩu độ"><i data-lucide="aperture" class="w-3.5 h-3.5 inline mr-1 text-neutral-400"></i><span id="exif-aperture"></span></span>
+                    <span title="Tốc độ màn trập"><i data-lucide="timer" class="w-3.5 h-3.5 inline mr-1 text-neutral-400"></i><span id="exif-shutter"></span></span>
+                    <span title="Độ nhạy sáng ISO"><span class="text-neutral-400 mr-1">ISO</span><span id="exif-iso"></span></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // Dữ liệu bộ sưu tập ảnh nghệ thuật kèm thông số EXIF thực tế
+        const photos = [
+            {
+                id: 1,
+                title: "Nắng Sớm Phố Cổ",
+                category: "street",
+                categoryLabel: "Đường phố",
+                location: "Hoàn Kiếm, Hà Nội",
+                src: "https://images.unsplash.com/photo-1555921015-5532091f6026?auto=format&fit=crop&w=1000&q=85",
+                focal: "35mm",
+                aperture: "f/2.0",
+                shutter: "1/800s",
+                iso: "100"
+            },
+            {
+                id: 2,
+                title: "Ánh Nhìn Trầm Tư",
+                category: "portrait",
+                categoryLabel: "Chân dung",
+                location: "Studio Tây Hồ, Hà Nội",
+                src: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=1000&q=85",
+                focal: "85mm",
+                aperture: "f/1.4",
+                shutter: "1/400s",
+                iso: "160"
+            },
+            {
+                id: 3,
+                title: "Đường Cong Bê Tông",
+                category: "architecture",
+                categoryLabel: "Kiến trúc",
+                location: "Bảo tàng Hà Nội",
+                src: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1000&q=85",
+                focal: "24mm",
+                aperture: "f/5.6",
+                shutter: "1/250s",
+                iso: "100"
+            },
+            {
+                id: 4,
+                title: "Sương Mù Tam Đảo",
+                category: "nature",
+                categoryLabel: "Thiên nhiên",
+                location: "Vĩnh Phúc, Việt Nam",
+                src: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=85",
+                focal: "50mm",
+                aperture: "f/4.0",
+                shutter: "1/320s",
+                iso: "200"
+            },
+            {
+                id: 5,
+                title: "Chiều Muộn Trên Cầu Long Biên",
+                category: "street",
+                categoryLabel: "Đường phố",
+                location: "Sông Hồng, Hà Nội",
+                src: "https://images.unsplash.com/photo-1509023464722-18d996393ca8?auto=format&fit=crop&w=1000&q=85",
+                focal: "35mm",
+                aperture: "f/2.8",
+                shutter: "1/1000s",
+                iso: "100"
+            },
+            {
+                id: 6,
+                title: "Bóng Đổ & Hình Khối",
+                category: "architecture",
+                categoryLabel: "Kiến trúc",
+                location: "Tây Hồ, Hà Nội",
+                src: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=85",
+                focal: "28mm",
+                aperture: "f/8.0",
+                shutter: "1/500s",
+                iso: "100"
+            },
+            {
+                id: 7,
+                title: "Dáng Hình Tối Giản",
+                category: "portrait",
+                categoryLabel: "Chân dung",
+                location: "Ba Đình, Hà Nội",
+                src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1000&q=85",
+                focal: "50mm",
+                aperture: "f/1.8",
+                shutter: "1/640s",
+                iso: "100"
+            },
+            {
+                id: 8,
+                title: "Rừng Thông Tĩnh Mịch",
+                category: "nature",
+                categoryLabel: "Thiên nhiên",
+                location: "Đà Lạt, Lâm Đồng",
+                src: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1000&q=85",
+                focal: "35mm",
+                aperture: "f/2.8",
+                shutter: "1/200s",
+                iso: "320"
+            },
+            {
+                id: 9,
+                title: "Khoảng Lặng Cửa Sổ",
+                category: "portrait",
+                categoryLabel: "Chân dung",
+                location: "Phố Phan Đình Phùng, Hà Nội",
+                src: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1000&q=85",
+                focal: "50mm",
+                aperture: "f/1.4",
+                shutter: "1/320s",
+                iso: "125"
+            }
+        ];
+
+        let currentFilteredPhotos = [...photos];
+        let currentLightboxIndex = 0;
+
+        // Khởi tạo icons Lucide
+        lucide.createIcons();
+
+        // 1. Xử lý Chế độ Sáng / Tối (Dark / Light Mode)
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const htmlElement = document.documentElement;
+
+        // Kiểm tra lưu trữ hoặc cài đặt hệ thống
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            htmlElement.classList.add('dark');
+        } else {
+            htmlElement.classList.remove('dark');
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            htmlElement.classList.toggle('dark');
+            localStorage.setItem('theme', htmlElement.classList.contains('dark') ? 'dark' : 'light');
+        });
+
+        // 2. Xử lý Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // 3. Render Thư viện ảnh Masonry & Bộ lọc
+        const masonryContainer = document.getElementById('masonry-container');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+
+        function renderGallery(filter = 'all') {
+            currentFilteredPhotos = filter === 'all' 
+                ? photos 
+                : photos.filter(photo => photo.category === filter);
+
+            masonryContainer.innerHTML = '';
+
+            currentFilteredPhotos.forEach((photo, index) => {
+                const item = document.createElement('div');
+                item.className = 'masonry-item gallery-card group relative rounded-2xl overflow-hidden bg-neutral-200 dark:bg-neutral-900 cursor-pointer';
+                item.innerHTML = `
+                    <img 
+                        src="${photo.src}" 
+                        alt="${photo.title}" 
+                        loading="lazy"
+                        class="w-full h-auto block object-cover"
+                        onerror="this.src='https://placehold.co/800x1000/1a1a1a/faf9f6?text=${encodeURIComponent(photo.title)}'"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
+                        <span class="text-[11px] uppercase tracking-widest text-neutral-300 mb-1">${photo.categoryLabel} • ${photo.focal}</span>
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-serif text-2xl">${photo.title}</h3>
+                            <span class="p-2 rounded-full bg-white/15 backdrop-blur-sm">
+                                <i data-lucide="expand" class="w-4 h-4"></i>
+                            </span>
+                        </div>
+                    </div>
+                `;
+                item.addEventListener('click', () => openLightbox(index));
+                masonryContainer.appendChild(item);
+            });
+
+            lucide.createIcons();
+        }
+
+        // Gắn sự kiện cho các nút lọc
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove('active', 'bg-obsidian', 'text-ivory', 'dark:bg-ivory', 'dark:text-obsidian');
+                    b.classList.add('border', 'border-black/15', 'dark:border-white/15');
+                });
+                btn.classList.add('active', 'bg-obsidian', 'text-ivory', 'dark:bg-ivory', 'dark:text-obsidian');
+                btn.classList.remove('border', 'border-black/15', 'dark:border-white/15');
+
+                renderGallery(btn.dataset.filter);
+            });
+        });
+
+        // Render lần đầu
+        renderGallery('all');
+
+        // 4. Xử lý Lightbox xem ảnh phóng to & EXIF
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxTitle = document.getElementById('lightbox-title');
+        const lightboxLocation = document.getElementById('lightbox-location');
+        const exifFocal = document.getElementById('exif-focal');
+        const exifAperture = document.getElementById('exif-aperture');
+        const exifShutter = document.getElementById('exif-shutter');
+        const exifIso = document.getElementById('exif-iso');
+
+        function updateLightboxContent() {
+            const photo = currentFilteredPhotos[currentLightboxIndex];
+            if (!photo) return;
+            lightboxImg.src = photo.src;
+            lightboxImg.alt = photo.title;
+            lightboxTitle.textContent = photo.title;
+            lightboxLocation.textContent = `${photo.categoryLabel} — ${photo.location}`;
+            exifFocal.textContent = photo.focal;
+            exifAperture.textContent = photo.aperture;
+            exifShutter.textContent = photo.shutter;
+            exifIso.textContent = photo.iso;
+        }
+
+        function openLightbox(index) {
+            currentLightboxIndex = index;
+            updateLightboxContent();
+            lightbox.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function nextPhoto() {
+            currentLightboxIndex = (currentLightboxIndex + 1) % currentFilteredPhotos.length;
+            updateLightboxContent();
+        }
+
+        function prevPhoto() {
+            currentLightboxIndex = (currentLightboxIndex - 1 + currentFilteredPhotos.length) % currentFilteredPhotos.length;
+            updateLightboxContent();
+        }
+
+        document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+        document.getElementById('lightbox-next').addEventListener('click', nextPhoto);
+        document.getElementById('lightbox-prev').addEventListener('click', prevPhoto);
+
+        // Đóng khi click vùng tối bên ngoài ảnh
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+
+        // Hỗ trợ phím mũi tên & ESC
+        document.addEventListener('keydown', (e) => {
+            if (lightbox.classList.contains('hidden')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowRight') nextPhoto();
+            if (e.key === 'ArrowLeft') prevPhoto();
+        });
+
+        // 5. Chọn nhanh gói dịch vụ từ bảng giá
+        window.selectPackage = function(packageName) {
+            const selectEl = document.getElementById('service-select');
+            selectEl.value = packageName;
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        };
+
+        // 6. Xử lý Form liên hệ đặt lịch
+        const bookingForm = document.getElementById('booking-form');
+        const formFeedback = document.getElementById('form-feedback');
+        const feedbackDetail = document.getElementById('feedback-detail');
+
+        bookingForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('client-name').value.trim();
+            const service = document.getElementById('service-select').value;
+            const date = document.getElementById('shoot-date').value;
+
+            const dateText = date ? ` vào ngày ${date}` : '';
+            feedbackDetail.textContent = `Cảm ơn ${name}, Đăng đã nhận được thông tin đặt lịch gói "${service}"${dateText} và sẽ liên hệ lại với bạn sớm nhất.`;
+            
+            formFeedback.classList.remove('hidden');
+            bookingForm.reset();
+        });
+    </script>
+</body>
+</html>
